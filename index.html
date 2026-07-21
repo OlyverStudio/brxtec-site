@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/favicon.ico">
+<title>BRXTEC — Segurança Eletrônica, TI e Drone</title>
+<meta name="description" content="BRXTEC — Segurança eletrônica, TI e monitoramento por drone desde 2008. CFTV, alarmes, controle de acesso, redes e arqueologia com licenciamento IPHAN. Cotia e São Paulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f7fa; --bg-2:#ffffff; --bg-3:#eef2f7;
+    --ink:#0f1b2d; --ink-dim:rgba(15,27,45,.62); --ink-faint:rgba(15,27,45,.42);
+    --accent:#2b86e0; --accent-2:#4a9ded; --accent-deep:#1a6fc4;
+    --red:#e11d2a;
+    --line:rgba(15,27,45,.09); --line-soft:rgba(15,27,45,.06);
+    --ease:cubic-bezier(0.32,0.72,0,1);
+    --shadow:0 1px 2px rgba(16,32,58,.05),0 10px 26px rgba(16,32,58,.08),0 26px 52px rgba(16,32,58,.06);
+    --shadow-sm:0 1px 2px rgba(16,32,58,.05),0 6px 16px rgba(16,32,58,.06);
+    --maxw:1200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  section{position:relative}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-family:"Space Grotesk";font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.8}
+  .sec-head h2{font-family:"Space Grotesk";font-weight:600;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;margin:16px 0 0}
+  .sec-head p.lead{color:var(--ink-dim);font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;max-width:56ch;margin-top:18px}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:18px 16px;transition:padding .5s var(--ease)}
+  header.shrink{padding:10px 16px}
+  .nav{width:min(1160px,100%);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(28,33,43,.72);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(16,32,58,.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  .brand{font-family:"Space Grotesk";font-weight:700;font-size:22px;letter-spacing:-.02em;color:#fff;text-decoration:none;white-space:nowrap}
+  .brand .x{color:var(--red)}
+  .nav-links{display:flex;gap:4px;align-items:center}
+  .nav-links a{color:rgba(255,255,255,.72);text-decoration:none;font-size:13.5px;font-weight:500;padding:8px 13px;border-radius:999px;transition:color .3s var(--ease),background .3s var(--ease)}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .nav-cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;padding:9px 9px 9px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(43,134,224,.28);transition:transform .4s var(--ease),background .3s}
+  .nav-cta:hover{background:var(--accent-2)}
+  .nav-cta:active{transform:scale(.97)}
+  .nav-cta .dot{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;transition:transform .4s var(--ease)}
+  .nav-cta:hover .dot{transform:translateX(3px) scale(1.06)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:12px;z-index:60}
+  .burger span{width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .4s var(--ease),opacity .3s}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{position:fixed;inset:0;z-index:45;background:rgba(245,247,250,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 40px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+  .mobile-menu.open{opacity:1;pointer-events:auto}
+  .mobile-menu a{font-family:"Space Grotesk";font-size:30px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line-soft);transform:translateY(18px);opacity:0;transition:transform .6s var(--ease),opacity .6s var(--ease)}
+  .mobile-menu.open a{transform:translateY(0);opacity:1}
+  .mobile-menu.open a:nth-child(1){transition-delay:.08s}.mobile-menu.open a:nth-child(2){transition-delay:.14s}.mobile-menu.open a:nth-child(3){transition-delay:.2s}.mobile-menu.open a:nth-child(4){transition-delay:.26s}.mobile-menu.open a:nth-child(5){transition-delay:.32s}.mobile-menu.open a:nth-child(6){transition-delay:.38s}
+
+  /* HERO */
+  .hero{min-height:100dvh;display:flex;align-items:center;padding:150px 0 80px;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-20%;right:-10%;width:60vw;height:60vw;max-width:820px;max-height:820px;border-radius:50%;background:radial-gradient(circle,rgba(43,134,224,.14),transparent 62%);filter:blur(40px);z-index:0}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%;position:relative;z-index:2}
+  .hero h1{font-family:"Space Grotesk";font-weight:600;font-size:clamp(2.6rem,6.4vw,5rem);line-height:.99;letter-spacing:-.04em;text-wrap:balance;margin:6px 0 24px;max-width:16ch}
+  .hero h1 .accent{color:var(--accent)}
+  .hero h1 .thin{color:var(--ink-dim);font-weight:400}
+  .hero .sub{font-size:clamp(1rem,1.4vw,1.16rem);line-height:1.6;color:var(--ink-dim);max-width:52ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 40px}
+  .btn-primary{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 13px 13px 24px;border-radius:999px;box-shadow:0 8px 26px rgba(43,134,224,.32);transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .3s}
+  .btn-primary:hover{background:var(--accent-2);box-shadow:0 12px 34px rgba(43,134,224,.44)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-primary .dot{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;transition:transform .4s var(--ease)}
+  .btn-primary:hover .dot{transform:translate(3px,-1px) scale(1.08)}
+  .btn-ghost{display:inline-flex;align-items:center;gap:10px;background:var(--bg-2);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:13px 24px;border-radius:999px;border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .35s var(--ease),border-color .35s var(--ease)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  .stats{display:flex;flex-wrap:wrap;gap:12px}
+  .stat{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:2px}
+  .stat b{font-family:"Space Grotesk";font-size:20px;font-weight:600;letter-spacing:-.02em}
+  .stat span{font-size:11px;color:var(--ink-faint)}
+  .stat b .u{color:var(--accent)}
+  /* hero visual */
+  .hero-visual{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);aspect-ratio:4/3.2;background:#0b1420}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.02);display:block}
+  .hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(43,134,224,.14),transparent 45%),linear-gradient(0deg,rgba(11,20,32,.45),transparent 55%)}
+  .hud{position:absolute;inset:0;z-index:2;padding:18px;font-family:"Space Grotesk";font-size:10.5px;letter-spacing:.12em;color:rgba(255,255,255,.9);text-transform:uppercase}
+  .hud .corner{position:absolute;width:20px;height:20px;border:2px solid rgba(255,255,255,.7)}
+  .hud .c1{top:14px;left:14px;border-right:0;border-bottom:0}
+  .hud .c2{top:14px;right:14px;border-left:0;border-bottom:0}
+  .hud .c3{bottom:14px;left:14px;border-right:0;border-top:0}
+  .hud .c4{bottom:14px;right:14px;border-left:0;border-top:0}
+  .hud .rec{position:absolute;top:18px;left:44px;display:inline-flex;align-items:center;gap:7px}
+  .hud .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+  .hud .btm{position:absolute;left:44px;right:44px;bottom:18px;display:flex;justify-content:space-between}
+  @keyframes blink{50%{opacity:.25}}
+  .hero-visual .scan{position:absolute;left:0;right:0;height:2px;top:0;z-index:2;background:linear-gradient(90deg,transparent,rgba(74,157,237,.9),transparent);box-shadow:0 0 12px rgba(74,157,237,.8);animation:scan 4.6s var(--ease) infinite}
+  @keyframes scan{0%{top:6%}50%{top:94%}100%{top:6%}}
+
+  /* PARTNERS */
+  .partners{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--bg-2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .track{display:flex;align-items:center;width:max-content;animation:marq 38s linear infinite}
+  .track img{height:38px;margin-right:64px;flex:none;-webkit-user-drag:none;user-select:none}
+  .track span i{color:var(--accent);font-style:normal;margin-right:8px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ABOUT (painel destacado) */
+  .about{padding:120px 0}
+  .about-panel{position:relative;overflow:hidden;border-radius:32px;padding:clamp(30px,4.2vw,66px);
+    background:linear-gradient(155deg,#ffffff 0%,#eef4fc 55%,#e6eefb 100%);
+    border:1px solid rgba(43,134,224,.16);
+    box-shadow:0 1px 2px rgba(16,32,58,.05),0 30px 64px rgba(16,32,58,.12)}
+  .about-glow{position:absolute;top:-32%;right:-8%;width:min(520px,60%);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(43,134,224,.2),transparent 62%);filter:blur(30px);pointer-events:none}
+  .about-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+    -webkit-mask-image:radial-gradient(ellipse 90% 85% at 78% 12%,#000 30%,transparent 74%);mask-image:radial-gradient(ellipse 90% 85% at 78% 12%,#000 30%,transparent 74%)}
+  .about-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .atag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid rgba(43,134,224,.16);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;font-family:"Space Grotesk";color:var(--ink);box-shadow:var(--shadow-sm)}
+  .atag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .mission{position:relative;padding-left:2px}
+  .m-item{position:relative;display:grid;grid-template-columns:auto 1fr;gap:20px;padding-bottom:26px}
+  .m-item:last-child{padding-bottom:0}
+  .m-item::before{content:"";position:absolute;left:19px;top:42px;bottom:-4px;width:2px;background:linear-gradient(var(--accent),rgba(43,134,224,.15))}
+  .m-item:last-child::before{display:none}
+  .m-node{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:600;font-size:14px;z-index:1;box-shadow:0 8px 18px rgba(43,134,224,.35)}
+  .m-body{padding-top:8px;font-size:15px;color:var(--ink-dim);line-height:1.55}
+  .m-body b{color:var(--ink);font-weight:600;font-family:"Space Grotesk"}
+
+  /* SECTIONS */
+  .sec{padding:110px 0}
+  .sec.alt{background:var(--bg-2)}
+  .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:52px}
+  .card{border:1px solid var(--line);border-radius:24px;background:var(--bg-2);box-shadow:var(--shadow-sm);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .sec.alt .card{background:var(--bg)}
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .card-in{padding:26px;height:100%;display:flex;flex-direction:column;gap:12px}
+  .card-media{border-radius:16px;overflow:hidden;position:relative;min-height:200px}
+  .card-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .7s var(--ease)}
+  .card:hover .card-media img{transform:scale(1.06)}
+  .card-media .lbl{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;font-family:"Space Grotesk";color:var(--ink)}
+  .ico{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(43,134,224,.09);display:grid;place-items:center;color:var(--accent)}
+  .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+  .card h3{font-family:"Space Grotesk";font-weight:600;font-size:19px;letter-spacing:-.02em}
+  .card p{font-size:14px;color:var(--ink-dim);line-height:1.55}
+  .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-6{grid-column:span 6}.col-8{grid-column:span 8}
+
+  #ti{position:relative;overflow:hidden}
+  #ti::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse 62% 52% at 50% 46%,rgba(43,134,224,.08),transparent 70%)}
+  #ti .wrap{position:relative;z-index:1}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px;perspective:1100px}
+  .plan{position:relative;border:1px solid var(--line);border-radius:22px;background:var(--bg-2);box-shadow:var(--shadow-sm);overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s}
+  .plan::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+  .plan:hover::before{transform:scaleX(1)}
+  .plan:hover{box-shadow:var(--shadow);border-color:rgba(43,134,224,.35)}
+  .plan.tilt{will-change:transform}
+  .plan-in{padding:26px 22px;height:100%;display:flex;flex-direction:column;gap:16px}
+  .plan-ico{width:46px;height:46px;border-radius:13px;background:rgba(43,134,224,.09);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);transition:background .4s var(--ease),color .4s var(--ease)}
+  .plan-ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.4}
+  .plan:hover .plan-ico{background:var(--accent);color:#fff}
+  .plan-in h4{font-family:"Space Grotesk";font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+  .plan-in ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .plan-in li{font-size:14.5px;color:var(--ink-dim);display:flex;gap:10px;align-items:center}
+  .plan-in li svg{width:15px;height:15px;flex:none;stroke:var(--accent);fill:none;stroke-width:2}
+  .plan-btn{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:1px solid rgba(43,134,224,.4);color:var(--accent);border-radius:999px;padding:8px 8px 8px 18px;font-family:"Space Grotesk";font-weight:600;font-size:13.5px;text-decoration:none;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+  .plan-btn .arw{width:28px;height:28px;border-radius:50%;background:rgba(43,134,224,.12);display:grid;place-items:center;transition:transform .4s var(--ease),background .4s var(--ease)}
+  .plan:hover .plan-btn{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .plan:hover .plan-btn .arw{background:rgba(255,255,255,.24);transform:translateX(3px)}
+  .plan-btn:active{transform:scale(.98)}
+  .ti-note{margin-top:26px;color:var(--ink-faint);font-size:13.5px;text-align:center;line-height:1.7}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+  .prod{border:1px solid var(--line-soft);border-radius:18px;background:var(--bg-2);box-shadow:var(--shadow-sm);padding:24px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .sec.alt .prod{background:var(--bg)}
+  .prod:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .prod .ico{width:40px;height:40px}
+  .prod h4{font-family:"Space Grotesk";font-size:16px;letter-spacing:-.01em}
+  .prod p{font-size:13px;color:var(--ink-dim);line-height:1.5}
+
+  /* DRONE */
+  .drone{padding:120px 0;position:relative;overflow:hidden}
+  .drone>.wrap{position:relative;z-index:1}
+  .drone-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .drone-bg .dgrid{position:absolute;inset:-2px;
+     background-image:linear-gradient(rgba(15,27,45,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,27,45,.05) 1px,transparent 1px);
+     background-size:48px 48px;
+     -webkit-mask-image:radial-gradient(ellipse 78% 66% at 46% 46%,#000,transparent 80%);mask-image:radial-gradient(ellipse 78% 66% at 46% 46%,#000,transparent 80%);
+     animation:dgridpan 26s linear infinite}
+  @keyframes dgridpan{to{background-position:48px 48px}}
+  .drone-fly{position:absolute;top:15%;left:0;width:98px;color:#2a2f3a;animation:dfly 30s ease-in-out infinite}
+  .drone-fly .dsil{width:100%;display:block;overflow:visible}
+  .drone-fly .frame{opacity:.2}
+  .drone-fly .prop{opacity:.18;transform-box:fill-box;transform-origin:center;animation:dprop .16s ease-in-out infinite alternate}
+  .drone-fly .beam{fill:#2b86e0;transform-box:fill-box;transform-origin:center top;animation:dbeam 2.6s ease-in-out infinite,dscan 7s ease-in-out infinite}
+  @keyframes dscan{0%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}100%{transform:rotate(-16deg)}}
+  .drone-fly .rec{position:absolute;top:22%;left:46%;width:8px;height:8px;border-radius:50%;background:var(--red);opacity:.7;animation:drec 1.2s infinite}
+  @keyframes dprop{to{transform:scaleX(.18)}}
+  @keyframes dbeam{0%,100%{opacity:.06}50%{opacity:.15}}
+  @keyframes drec{0%,100%{opacity:.75}50%{opacity:.12}}
+  @keyframes dfly{
+    0%{transform:translate(-24vw,6px)}
+    16%{transform:translate(6vw,-18px)}
+    33%{transform:translate(28vw,14px)}
+    50%{transform:translate(52vw,-20px)}
+    66%{transform:translate(74vw,12px)}
+    83%{transform:translate(96vw,-14px)}
+    100%{transform:translate(130vw,6px)}
+  }
+  .drone-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .drone-visual{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);min-height:420px;background:#0b1420}
+  .drone-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(1.05)}
+  .drone-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(43,134,224,.14),transparent 45%),linear-gradient(0deg,rgba(11,20,32,.5),transparent 55%)}
+  .drone-hud{position:absolute;inset:0;z-index:2;padding:22px;display:flex;flex-direction:column;justify-content:space-between;font-family:"Space Grotesk";font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.9);text-transform:uppercase}
+  .drone-hud .rec{display:inline-flex;align-items:center;gap:8px}
+  .drone-hud .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+  .drone-hud .corner{position:absolute;width:22px;height:22px;border:2px solid rgba(255,255,255,.6)}
+  .drone-hud .c1{top:16px;left:16px;border-right:0;border-bottom:0}
+  .drone-hud .c2{top:16px;right:16px;border-left:0;border-bottom:0}
+  .drone-hud .c3{bottom:16px;left:16px;border-right:0;border-top:0}
+  .drone-hud .c4{bottom:16px;right:16px;border-left:0;border-top:0}
+  .drone-facts{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .fact{flex:1;min-width:130px;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+  .fact b{font-family:"Space Grotesk";font-size:26px;font-weight:600;letter-spacing:-.02em;display:block}
+  .fact b em{color:var(--accent);font-style:normal;font-size:16px}
+  .fact span{font-size:12.5px;color:var(--ink-faint)}
+
+  /* ARQUEOLOGIA */
+  .arq{padding:130px 0;background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+  .arq-head{text-align:center;max-width:720px;margin:0 auto}
+  .arq-head .kicker{justify-content:center}
+  .arq-head p.lead{margin-left:auto;margin-right:auto}
+  .arq-gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:200px;gap:16px;margin-top:56px}
+  .g-item{border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+  .g-item:hover img{transform:scale(1.05)}
+  .g-item .cap{position:absolute;left:16px;bottom:14px;z-index:2;font-family:"Space Grotesk";font-size:13px;font-weight:600;letter-spacing:.02em;color:#fff}
+  .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,20,32,.75),transparent 55%);z-index:1}
+  .g-a{grid-column:span 8;grid-row:span 2}
+  .g-b{grid-column:span 4}
+  .g-c{grid-column:span 4}
+  .arq-badges{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:600;font-family:"Space Grotesk";box-shadow:var(--shadow-sm)}
+  .badge b{color:var(--accent)}
+
+  /* CONTACT */
+  .contact{padding:120px 0}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+  .contact-card{border:1px solid var(--line);border-radius:24px;background:var(--bg-2);box-shadow:var(--shadow-sm)}
+  .contact-in{padding:32px;height:100%}
+  .contact-in h3{font-family:"Space Grotesk";font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+  .contact-in .role{color:var(--ink-faint);font-size:13px;margin-bottom:22px}
+  .cta-line{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft);text-decoration:none}
+  .cta-line:last-of-type{border-bottom:0}
+  .cta-line .ci{width:42px;height:42px;border-radius:12px;background:rgba(43,134,224,.09);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+  .cta-line .ci svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+  .cta-line b{font-family:"Space Grotesk";font-size:16px;display:block}
+  .cta-line span{font-size:12.5px;color:var(--ink-faint)}
+  .qr-block{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px;background:var(--bg-3);border:1px solid var(--line-soft);border-radius:18px}
+  .qr-card{background:#fff;border-radius:14px;padding:8px;flex:none;line-height:0;box-shadow:var(--shadow-sm)}
+  .qr-card img{width:104px;height:104px;display:block}
+  .qr-txt b{font-family:"Space Grotesk";font-size:15px;display:block;margin-bottom:5px}
+  .qr-txt p{font-size:13px;color:var(--ink-dim);line-height:1.5}
+  .units{display:flex;flex-direction:column;gap:18px}
+  .unit{display:flex;gap:14px}
+  .unit .pin{width:42px;height:42px;border-radius:12px;background:var(--bg-3);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+  .unit .pin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+  .unit b{font-family:"Space Grotesk";font-size:15px;display:block;margin-bottom:3px}
+  .unit p{font-size:13px;color:var(--ink-dim);line-height:1.5}
+  .coverage{margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft);font-size:13px;color:var(--ink-faint);line-height:1.6}
+  @media(max-width:400px){.qr-block{flex-direction:column;text-align:center}}
+  /* flip card de contato */
+  .contact-flip{max-width:660px;margin:52px auto 0;perspective:1900px}
+  .flip-inner{position:relative;width:100%;min-height:590px;transition:transform .9s var(--ease);transform-style:preserve-3d}
+  .contact-flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .flip-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid var(--line);border-radius:26px;background:var(--bg-2);box-shadow:var(--shadow);padding:34px;display:flex;flex-direction:column;overflow:hidden}
+  .flip-back{transform:rotateY(180deg)}
+  .flip-face h3{font-family:"Space Grotesk";font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+  .flip-face .role{color:var(--ink-faint);font-size:13px;margin-bottom:16px}
+  .flip-map{margin-top:8px;border-radius:16px;overflow:hidden;border:1px solid var(--line-soft);flex:1;min-height:150px}
+  .flip-map iframe{width:100%;height:100%;min-height:170px;border:0;display:block}
+  .flip-btn{margin-top:20px;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;border:0;cursor:pointer;font-family:"Space Grotesk";font-weight:600;font-size:14px;padding:12px 12px 12px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(43,134,224,.3);transition:transform .4s var(--ease),background .3s}
+  .flip-btn:hover{background:var(--accent-2)}
+  .flip-btn:active{transform:scale(.97)}
+  .flip-btn .fic{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:15px;transition:transform .6s var(--ease)}
+  .contact-flip:hover .flip-btn .fic{transform:rotateY(180deg)}
+  @media(max-width:560px){.flip-inner{min-height:720px}}
+  @media(max-width:400px){.flip-inner{min-height:760px}}
+
+  /* FOOTER */
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:64px 0 40px;background:rgba(24,28,37,.98);color:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .foot-brand .brand{font-size:26px}
+  .foot-brand p{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.6;margin-top:14px;max-width:34ch}
+  .foot-col h5{font-family:"Space Grotesk";font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:16px}
+  .foot-col a{display:block;color:rgba(255,255,255,.62);text-decoration:none;font-size:14px;padding:6px 0;transition:color .3s}
+  .foot-col a:hover{color:var(--accent-2)}
+  .socials{display:flex;gap:10px;margin-top:6px}
+  .socials a{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:rgba(255,255,255,.6);transition:color .3s,border-color .3s,background .3s}
+  .socials a:hover{color:#fff;border-color:var(--accent);background:rgba(43,134,224,.2)}
+  .socials svg{width:18px;height:18px;fill:currentColor}
+  .foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;color:rgba(255,255,255,.42);font-size:12.5px}
+  .social-impact{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;color:rgba(255,255,255,.6)}
+  .social-impact b{color:#fff}
+
+  .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1faf54;display:grid;place-items:center;text-decoration:none;box-shadow:0 10px 30px rgba(31,175,84,.4);transition:transform .4s var(--ease)}
+  .wa:hover{transform:translateY(-3px) scale(1.05)}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  .rv{opacity:0;transform:translateY(28px);filter:blur(6px)}
+  .rv.in{opacity:1;transform:translateY(0);filter:blur(0);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+  .hero .rv{transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+
+  @media(max-width:1000px){
+    .hero .wrap,.about-grid,.drone-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .hero-visual{aspect-ratio:16/10;max-height:380px}
+    .plans,.prod-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:900px){
+    .nav-links,.nav-cta{display:none}
+    .burger{display:flex}
+    .cards .col-4,.cards .col-6,.cards .col-8,.cards .col-3{grid-column:span 12}
+    .g-a,.g-b,.g-c{grid-column:span 12;grid-row:span 1}
+    .arq-gallery{grid-auto-rows:220px}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}
+    .sec,.about,.drone,.arq,.contact{padding:80px 0}
+    .cta-row{flex-direction:column;align-items:stretch}
+    .btn-primary,.btn-ghost{justify-content:center}
+    .plans,.prod-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="hdr">
+  <nav class="nav">
+    <a href="#topo" class="brand">BR<span class="x">X</span>TEC</a>
+    <div class="nav-links">
+      <a href="#seguranca">Segurança</a>
+      <a href="#ti">TI</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#drone">Drone</a>
+      <a href="#arqueologia">Arqueologia</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a href="https://api.whatsapp.com/send?phone=5511947199892&text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="nav-cta">Falar agora <span class="dot">↗</span></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mmenu">
+  <a href="#seguranca">Segurança</a>
+  <a href="#ti">TI</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#drone">Drone</a>
+  <a href="#arqueologia">Arqueologia</a>
+  <a href="#contato">Contato</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="kicker rv">Desde 2008 · Cotia + São Paulo</span>
+      <h1 class="rv">Seu patrimônio<br>protegido no chão<br><span class="thin">e vigiado</span> <span class="accent">no ar.</span></h1>
+      <p class="sub rv">CFTV, alarmes, controle de acesso e redes de TI para o dia a dia. Monitoramento por drone para grandes áreas, agronegócio e projetos de arqueologia com licenciamento do IPHAN.</p>
+      <div class="cta-row rv">
+        <a href="https://api.whatsapp.com/send?phone=5511947199892&text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn-primary">Falar no WhatsApp <span class="dot">↗</span></a>
+        <a href="#seguranca" class="btn-ghost">Ver soluções</a>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><b data-count="18">0<span class="u"> anos</span></b><span>de operação no mercado</span></div>
+        <div class="stat"><b>2 unidades</b><span>Cotia + São Paulo</span></div>
+        <div class="stat"><b>IPHAN<span class="u"> · </span>Gov.br</b><span>projetos homologados</span></div>
+      </div>
+    </div>
+    <div class="hero-visual rv">
+      <img id="heroImg" src="assets/img/1.jpg" alt="Câmera de segurança CFTV monitorando o patrimônio">
+      <div class="scan"></div>
+      <div class="hud">
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <span class="rec">CFTV · AO VIVO</span>
+        <div class="btm"><span>Monitoramento</span><span>CAM 01</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <div class="track">
+    <img src="assets/img/parceiros.png" alt="Marcas parceiras: Intelbras, nic.br, Control iD, Nice, Sigma, HDL, Hikvision, Commbox">
+    <img src="assets/img/parceiros.png" alt="">
+    <img src="assets/img/parceiros.png" alt="">
+    <img src="assets/img/parceiros.png" alt="">
+    <img src="assets/img/parceiros.png" alt="">
+    <img src="assets/img/parceiros.png" alt="">
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="perfil">
+  <div class="wrap">
+    <div class="about-panel rv">
+      <canvas class="about-canvas" id="aboutCanvas"></canvas>
+      <div class="about-glow"></div>
+      <div class="about-grid">
+        <div class="sec-head">
+          <span class="kicker">Perfil</span>
+          <h2>Tecnologia que protege, do portão à nuvem.</h2>
+          <p class="lead">A BRXTEC — Comércio de Produtos Eletrônicos atua desde 2008 em soluções de segurança eletrônica e TI, com equipamentos integrados e customizados para cada cliente. Com sede em Cotia/SP, atende pessoas físicas, comércio, empresas de pequeno, médio e grande porte e áreas rurais.</p>
+          <div class="about-tags">
+            <span class="atag">Desde 2008</span>
+            <span class="atag">Cotia + São Paulo</span>
+            <span class="atag">Do residencial ao grande porte</span>
+          </div>
+        </div>
+        <div class="mission">
+          <div class="m-item"><span class="m-node">01</span><div class="m-body"><b>Propor e executar</b> projetos adequados à necessidade e à realidade de cada cliente.</div></div>
+          <div class="m-item"><span class="m-node">02</span><div class="m-body"><b>Oferecer equipamentos de ponta</b>, das principais marcas do mercado de segurança.</div></div>
+          <div class="m-item"><span class="m-node">03</span><div class="m-body"><b>Construir e manter</b> instalações seguras, do primeiro projeto à manutenção contínua.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<section class="sec alt" id="seguranca">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Segurança Eletrônica</span>
+      <h2>Vigilância integrada para o seu patrimônio.</h2>
+      <p class="lead">Do projeto à manutenção: câmeras, alarmes e controle de acesso trabalhando juntos, com monitoramento 24 horas.</p>
+    </div>
+    <div class="cards">
+      <div class="card col-8 rv">
+        <div class="card-in" style="flex-direction:row;align-items:stretch;gap:26px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M2 7l14-4v14L2 17V7z"/><circle cx="9" cy="12" r="3"/><path d="M16 9h4a2 2 0 012 2v6a2 2 0 01-2 2H8"/></svg></div>
+            <h3>Monitoramento CFTV</h3>
+            <p>Circuito fechado de TV com câmeras de alta definição, gravação e acesso remoto às imagens de onde você estiver.</p>
+          </div>
+          <div class="card-media" style="flex:1;min-height:auto"><img src="assets/img/1.jpg" alt="Câmera de segurança"><span class="lbl">CFTV / IP</span></div>
+        </div>
+      </div>
+      <div class="card col-4 rv">
+        <div class="card-in">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Sistemas de intrusão</h3>
+          <p>Centrais e sensores de alarme que detectam e reagem a qualquer tentativa de invasão.</p>
+        </div>
+      </div>
+      <div class="card col-4 rv">
+        <div class="card-in">
+          <div class="card-media" style="min-height:160px;margin-bottom:6px"><img src="assets/img/2.jpg" alt="Controle de acesso"><span class="lbl">Biometria</span></div>
+          <h3>Controle de acesso</h3>
+          <p>Biometria, cartão e catracas para controlar quem entra e sai, com registro de tudo.</p>
+        </div>
+      </div>
+      <div class="card col-4 rv">
+        <div class="card-in">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Monitoramento 24 horas</h3>
+          <p>Vigilância ininterrupta, com pronta resposta a eventos a qualquer hora do dia ou da noite.</p>
+        </div>
+      </div>
+      <div class="card col-4 rv">
+        <div class="card-in">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20v-2a4 4 0 014-4h8a4 4 0 014 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h3>Projeto sob medida</h3>
+          <p>Traga sua necessidade e planejamos a melhor solução para o seu porte e realidade.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TI -->
+<section class="sec" id="ti">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Tecnologia da Informação</span>
+      <h2>A infraestrutura que faz sua operação rodar.</h2>
+      <p class="lead">Redes físicas e wireless, servidores, cabeamento estruturado e suporte para Windows e Mac, desktop e laptop.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv"><div class="plan-in">
+        <div class="plan-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a2 2 0 002 2h8a2 2 0 002-2V8M12 14v2"/></svg></div>
+        <h4>Rede</h4>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Projetos</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Instalação</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Manutenção</li></ul>
+        <a href="#contato" class="plan-btn">Consulte <span class="arw">↗</span></a>
+      </div></div>
+      <div class="plan rv"><div class="plan-in">
+        <div class="plan-ico"><svg viewBox="0 0 24 24"><path d="M4 20v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><circle cx="10" cy="7" r="3.2"/><path d="M18 8l2 2 3-3"/></svg></div>
+        <h4>Consultoria</h4>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Servidores</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Instalação</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Gestão</li></ul>
+        <a href="#contato" class="plan-btn">Consulte <span class="arw">↗</span></a>
+      </div></div>
+      <div class="plan rv"><div class="plan-in">
+        <div class="plan-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></div>
+        <h4>Infraestrutura</h4>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Elaboração</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Instalação</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Manutenção</li></ul>
+        <a href="#contato" class="plan-btn">Consulte <span class="arw">↗</span></a>
+      </div></div>
+      <div class="plan rv"><div class="plan-in">
+        <div class="plan-ico"><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M20 19a4 4 0 01-4 3h-2"/></svg></div>
+        <h4>Suporte</h4>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Help desk</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Presencial</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Remoto</li></ul>
+        <a href="#contato" class="plan-btn">Consulte <span class="arw">↗</span></a>
+      </div></div>
+    </div>
+    <p class="ti-note rv">Servidores · Redes físicas e wireless · Cabeamento estruturado · Organização<br>Instalação e manutenção em software e hardware · Windows e Mac, desktop e laptop.</p>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section class="sec alt" id="produtos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Outros produtos</span>
+      <h2>Soluções completas além da segurança.</h2>
+    </div>
+    <div class="prod-grid">
+      <div class="prod rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 8h14M5 16h16"/></svg></div><h4>Gerador de neblina</h4><p>Proteção de pequeno porte com capacidade para grandes áreas.</p></div>
+      <div class="prod rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h4>Energia solar</h4><p>Fonte renovável e sustentável usando a luz do sol.</p></div>
+      <div class="prod rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v3a2 2 0 002 2h8a2 2 0 002-2V8M12 13v3"/></svg></div><h4>Rede lógica</h4><p>Mão de obra em manutenção e instalação de projetos de rede.</p></div>
+      <div class="prod rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 01-.5 2.5l1.5 1-2 3.5-1.7-.7a7 7 0 01-4.6 0l-1.7.7-2-3.5 1.5-1a7 7 0 010-5l-1.5-1 2-3.5 1.7.7a7 7 0 014.6 0l1.7-.7 2 3.5-1.5 1A7 7 0 0119 12z"/></svg></div><h4>Configurações</h4><p>Centrais de monitoramento de imagens, alarme e controle de acesso.</p></div>
+      <div class="prod rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20v-2a4 4 0 014-4h8a4 4 0 014 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h4>Consultoria</h4><p>Para projetos de pequeno, médio e grande porte em segurança eletrônica.</p></div>
+      <div class="prod rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><h4>Energia elétrica</h4><p>Projetos, instalação e manutenção de sistemas elétricos.</p></div>
+      <div class="prod rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8h12M8 21h8"/><circle cx="12" cy="6" r="1"/></svg></div><h4>Infraestrutura</h4><p>Para segurança eletrônica, rede lógica e energia elétrica.</p></div>
+      <div class="prod rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 6h2"/></svg></div><h4>Interfonia</h4><p>Instalação, manutenção e configuração de centrais de interfonia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DRONE -->
+<section class="drone" id="drone">
+  <div class="drone-bg" aria-hidden="true">
+    <div class="dgrid"></div>
+    <div class="drone-fly">
+      <svg class="dsil" viewBox="0 0 160 112">
+        <polygon class="beam" points="72,70 88,70 116,158 44,158"/>
+        <g class="frame" fill="currentColor">
+          <rect x="54" y="48" width="52" height="16" rx="8"/>
+          <rect x="30" y="33" width="38" height="6" rx="3" transform="rotate(-19 49 36)"/>
+          <rect x="92" y="33" width="38" height="6" rx="3" transform="rotate(19 111 36)"/>
+          <rect x="17" y="22" width="11" height="13" rx="2.5"/>
+          <rect x="132" y="22" width="11" height="13" rx="2.5"/>
+          <circle cx="80" cy="70" r="8.5"/>
+          <rect x="75" y="63" width="10" height="6" rx="1"/>
+          <rect x="49" y="80" width="24" height="4.5" rx="2.2"/>
+          <rect x="87" y="80" width="24" height="4.5" rx="2.2"/>
+        </g>
+        <g class="frame" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none">
+          <path d="M62 63 L58 80"/><path d="M98 63 L102 80"/>
+        </g>
+        <g fill="currentColor">
+          <ellipse class="prop" cx="22" cy="20" rx="23" ry="2.8"/>
+          <ellipse class="prop" cx="138" cy="20" rx="23" ry="2.8"/>
+        </g>
+      </svg>
+      <span class="rec"></span>
+    </div>
+  </div>
+  <div class="wrap drone-grid">
+    <div class="rv">
+      <span class="kicker">Monitoramento por drone</span>
+      <h2 style="font-family:'Space Grotesk';font-weight:600;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;letter-spacing:-.03em;margin:16px 0 0">Segurança patrimonial e agronegócio, vistos do alto.</h2>
+      <p class="lead" style="color:var(--ink-dim);font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;margin-top:18px">Drones de segurança patrimonial monitoram grandes, médias e pequenas áreas em tempo real. A visão aérea oferece a perspectiva certa para uma resposta rápida — no seu patrimônio e no seu agronegócio.</p>
+      <div class="drone-facts">
+        <div class="fact"><b>Tempo <em>real</em></b><span>Resposta imediata a eventos</span></div>
+        <div class="fact"><b>50<em> ha/dia</em></b><span>de semeadura por drone vs. 1 ha/dia manual*</span></div>
+        <div class="fact"><b>FNG</b><span>Parceiro em soluções para o agro</span></div>
+      </div>
+      <p style="font-size:12px;color:var(--ink-faint);margin-top:16px">* Parceria FNG Soluções Agrícola: semeadura e pulverização com tecnologia.</p>
+    </div>
+    <div class="drone-visual rv">
+      <img src="assets/img/a.jpg" alt="Vista aérea por drone">
+      <div class="drone-hud">
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <div style="display:flex;justify-content:space-between"><span class="rec">REC · Drone 01</span><span>ALT 120m</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end"><span>Área rural · monitoramento</span><span>GPS · lock</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARQUEOLOGIA -->
+<section class="arq" id="arqueologia">
+  <div class="wrap">
+    <div class="arq-head rv">
+      <span class="kicker">BRXQUEOLOGIA</span>
+      <h2 style="font-family:'Space Grotesk';font-weight:600;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;letter-spacing:-.03em;margin:16px 0 0">A tecnologia a serviço da arqueologia.</h2>
+      <p class="lead">Drones, câmeras e monitoramento aplicados a projetos de licenciamento ambiental e arqueologia preventiva. Novos caminhos para a proteção do patrimônio histórico, com respaldo do IPHAN.</p>
+    </div>
+    <div class="arq-gallery rv">
+      <div class="g-item g-a"><img src="assets/img/c.jpg" alt="Sítio arqueológico"><span class="cap">Escavação e prospecção assistida</span></div>
+      <div class="g-item g-b"><img src="assets/img/b.jpg" alt="Arte rupestre"><span class="cap">Registro de arte rupestre</span></div>
+      <div class="g-item g-c"><img src="assets/img/iphan_PI.jpg" alt="Patrimônio IPHAN"><span class="cap">Patrimônio protegido</span></div>
+    </div>
+    <div class="arq-badges rv">
+      <span class="badge"><b>✓</b> Licenciamento ambiental</span>
+      <span class="badge"><b>✓</b> Monitoramento arqueológico</span>
+      <span class="badge"><b>✓</b> Homologação IPHAN</span>
+      <span class="badge"><b>✓</b> Levantamento aéreo por drone</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Contato</span>
+      <h2>Vamos proteger o que é seu.</h2>
+      <p class="lead">Traga sua necessidade e planejamos a melhor solução. Atendimento rápido pelo WhatsApp.</p>
+    </div>
+    <div class="contact-flip rv" id="contactFlip">
+      <div class="flip-inner">
+        <!-- FRENTE: contatos -->
+        <div class="flip-face flip-front">
+          <h3>André L. de A. Oliveira</h3>
+          <p class="role">BRXTEC — Comércio de Produtos Eletrônicos LTDA</p>
+          <a class="cta-line" href="https://api.whatsapp.com/send?phone=5511947199892&text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+            <span class="ci"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3V4z"/></svg></span>
+            <span><b>(11) 94719-9892</b><span>WhatsApp · resposta rápida</span></span>
+          </a>
+          <a class="cta-line" href="mailto:comercial@brxtech.com.br?subject=Contato%20pelo%20site">
+            <span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <span><b>comercial@brxtech.com.br</b><span>Comercial</span></span>
+          </a>
+          <div class="qr-block">
+            <div class="qr-card"><img src="assets/img/qr-whatsapp.png" alt="QR Code WhatsApp BRXTEC"></div>
+            <div class="qr-txt">
+              <b>Chame no WhatsApp em 1 toque</b>
+              <p>Aponte a câmera do celular para o QR Code e fale direto com a BRXTEC.</p>
+            </div>
+          </div>
+          <div class="coverage">Atendemos São Paulo Capital e municípios da Grande São Paulo. Demais cidades e estados, sob consulta.</div>
+          <button type="button" class="flip-btn" data-flip aria-label="Ver endereços e mapa">Ver endereços e mapa <span class="fic">⟲</span></button>
+        </div>
+        <!-- VERSO: endereços + mapa -->
+        <div class="flip-face flip-back">
+          <h3>Onde estamos</h3>
+          <p class="role">Duas unidades · atendimento em toda a Grande São Paulo</p>
+          <div class="units">
+            <div class="unit">
+              <span class="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div><b>Cotia / SP</b><p>Rod. Raposo Tavares km 22,14 — Granja Vianna<br>Condomínio Open Mall The Square, Conj. 211C · CEP 06709-015</p></div>
+            </div>
+            <div class="unit">
+              <span class="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div><b>São Paulo / SP</b><p>Av. Raimundo Pereira e Magalhães, 12.011 — Pirituba<br>Condomínio Porto Seguro, Torre H · CEP 02675-031</p></div>
+            </div>
+          </div>
+          <div class="flip-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14625.63345614811!2d-46.8244706!3d-23.5896832!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x5282e2c1342869f!2sBRXTEC!5e0!3m2!1spt-BR!2sbr!4v1613400928691!5m2!1spt-BR!2sbr" loading="lazy"></iframe>
+          </div>
+          <button type="button" class="flip-btn" data-flip aria-label="Voltar aos contatos">Voltar aos contatos <span class="fic">⟳</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#topo" class="brand">BR<span class="x">X</span>TEC</a>
+        <p>Segurança eletrônica, TI e monitoramento por drone desde 2008. Comércio de Produtos Eletrônicos LTDA — Cotia e São Paulo.</p>
+        <div class="socials" style="margin-top:20px">
+          <a href="https://www.facebook.com/BRXTEC/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h3l1-4h-4V8c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v3H6v4h3v8h4z"/></svg></a>
+          <a href="https://www.instagram.com/brxtec_eletronica/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1.2"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCm76srl-SFHsffLfiz8ikRg" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 12s0-3-.4-4.4a2.5 2.5 0 00-1.7-1.7C18.5 5.5 12 5.5 12 5.5s-6.5 0-7.9.4A2.5 2.5 0 002.4 7.6C2 9 2 12 2 12s0 3 .4 4.4a2.5 2.5 0 001.7 1.7c1.4.4 7.9.4 7.9.4s6.5 0 7.9-.4a2.5 2.5 0 001.7-1.7C22 15 22 12 22 12zm-12 3V9l5 3-5 3z"/></svg></a>
+          <a href="https://www.linkedin.com/in/andr%C3%A9-leandro-0bb32131/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 002.5 6a2.5 2.5 0 005 0 2.5 2.5 0 00-2.52-2.5zM3 8.5h4V21H3zM10 8.5h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2 1.4-2 2.9V21h-4z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Navegação</h5>
+        <a href="#seguranca">Segurança Eletrônica</a>
+        <a href="#ti">TI</a>
+        <a href="#produtos">Outros Produtos</a>
+        <a href="#drone">Drone</a>
+        <a href="#arqueologia">Arqueologia</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="foot-col">
+        <h5>Institucional</h5>
+        <a href="#perfil">Perfil da empresa</a>
+        <a href="privacidade.htm" target="_blank">Política de Privacidade</a>
+        <a href="https://www.ultramail.com.br/" target="_blank" rel="noopener">Webmail</a>
+        <div class="social-impact" style="margin-top:16px"><span>Ação social:</span> <b>Casa Tia Marly</b></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2008–2026 BRXTEC — Todos os direitos reservados.</span>
+      <span>Cotia · São Paulo — atendimento em todo o Brasil sob consulta.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://api.whatsapp.com/send?phone=5511947199892&text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('shrink',scrollY>40),{passive:true});
+  const burger=document.getElementById('burger'), mmenu=document.getElementById('mmenu');
+  burger.addEventListener('click',()=>{const o=burger.classList.toggle('open');mmenu.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''});
+  mmenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');mmenu.classList.remove('open');document.body.style.overflow=''}));
+  document.querySelectorAll('.hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'), reduce?0:120+i*100));
+
+  if(!reduce && window.gsap){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo('#heroImg',{scale:1.12},{scale:1.22,ease:'none',scrollTrigger:{trigger:'#topo',start:'top top',end:'bottom top',scrub:true}});
+    ScrollTrigger.batch('.rv:not(.hero .rv)',{start:'top 85%',onEnter:els=>els.forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*80))});
+    const c=document.querySelector('[data-count]');
+    if(c){const target=+c.dataset.count;ScrollTrigger.create({trigger:c,start:'top 90%',once:true,onEnter:()=>{let n={v:0};gsap.to(n,{v:target,duration:1.4,ease:'power2.out',onUpdate:()=>{c.childNodes[0].nodeValue=Math.round(n.v)}})}});}
+  } else {
+    document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+    const c=document.querySelector('[data-count]');if(c)c.childNodes[0].nodeValue=c.dataset.count;
+  }
+
+  // --- Plexus shader (canvas) no painel do Perfil ---
+  (function(){
+    const cv=document.getElementById('aboutCanvas');
+    if(!cv||reduce) return;
+    const ctx=cv.getContext('2d');
+    let W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),pts=[],raf;
+    const LINK=132; // distância máx pra ligar 2 pontos
+    function resize(){
+      const r=cv.getBoundingClientRect();
+      W=r.width;H=r.height;
+      cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+      const n=Math.min(42,Math.round(W*H/16000));
+      pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28}));
+    }
+    function frame(){
+      ctx.clearRect(0,0,W,H);
+      for(const p of pts){
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>W)p.vx*=-1;
+        if(p.y<0||p.y>H)p.vy*=-1;
+      }
+      for(let i=0;i<pts.length;i++){
+        for(let j=i+1;j<pts.length;j++){
+          const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.hypot(dx,dy);
+          if(d<LINK){
+            ctx.strokeStyle='rgba(43,134,224,'+(0.18*(1-d/LINK))+')';
+            ctx.lineWidth=1;
+            ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();
+          }
+        }
+      }
+      for(const p of pts){
+        ctx.fillStyle='rgba(43,134,224,.55)';
+        ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,6.2832);ctx.fill();
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    // só anima quando o painel está visível (economia)
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>{ if(e.isIntersecting){resize();frame();} else {cancelAnimationFrame(raf);} });
+    },{threshold:.05});
+    io.observe(cv);
+    addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();frame();},{passive:true});
+  })();
+
+  // --- Tilt 3D seguindo o mouse nos cards de TI ---
+  (function(){
+    if(reduce || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    const MAX=9; // graus máximos de inclinação
+    document.querySelectorAll('.plan').forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const px=(e.clientX-r.left)/r.width-.5;
+        const py=(e.clientY-r.top)/r.height-.5;
+        card.style.transition='transform .1s linear';
+        card.style.transform='perspective(1100px) rotateX('+(-py*MAX).toFixed(2)+'deg) rotateY('+(px*MAX).toFixed(2)+'deg) translateY(-6px) scale(1.025)';
+      });
+      card.addEventListener('mouseleave',()=>{
+        card.style.transition='transform .6s cubic-bezier(.32,.72,0,1)';
+        card.style.transform='';
+      });
+    });
+  })();
+
+  // --- Flip card de contato ---
+  (function(){
+    const flip=document.getElementById('contactFlip');
+    if(!flip) return;
+    flip.querySelectorAll('[data-flip]').forEach(b=>{
+      b.addEventListener('click',()=>flip.classList.toggle('flipped'));
+    });
+  })();
+</script>
+</body>
+</html>
